@@ -782,10 +782,10 @@ p:last-child { margin-bottom: 0; }
           </p>
         </div>
 
-        <div id="rolltreppenBonus" class="kasten kasten-tuerkis versteckt">
+        <div id="rolltreppenBonus" class="kasten kasten-umrandet versteckt" style="margin-top:24px;text-align:left">
           <h2>🎸 Stairway to Heaven?</h2>
-          <p>Wer noch Lust und Zeit hat, kann zum Abschluss freiwillig mit der Rolltreppe hinauffahren.</p>
-          <button type="button" class="hauptbutton" onclick="rolltreppenWegUmschalten()">Weg zur Rolltreppe anzeigen</button>
+          <p>Noch ist ein wenig Zeit bis zum Glühweinempfang. Wer mag, kann den Weihnachtsengeln noch ein Stück näher kommen und mit der Rolltreppe gegenüber von The Mine zum Ruhr Museum hinauffahren.</p><p>Das Ruhr Museum und die Rolltreppe sind bis 18 Uhr geöffnet.</p>
+          <button type="button" class="hauptbutton etappenbutton" onclick="rolltreppenWegUmschalten()">Weg zur Rolltreppe anzeigen</button>
           <div id="rolltreppenBonusWeg" class="versteckt">
             <h3>🧭 Wegbeschreibung</h3>
             <p>Von The Mine geht es quer über den Werner-Müller-Platz. Auf der gegenüberliegenden Seite ist die orangefarbene Rolltreppe zu sehen. Am Fuß der Rolltreppe beginnt die freiwillige Zusatzrunde.</p>
@@ -893,6 +893,7 @@ const stationen = {
 
   /* STATION 1 */
   rolltreppe: {
+    wegKurz: `<p>Von den historischen Rädern aus sind bereits das Gebäude des Ruhr Museums und der große Platz zu sehen, an dem auch The Mine liegt.</p><p>Zum Platz gehen und Kurs auf die unübersehbare, „glühende“ Rolltreppe auf der rechten Seite nehmen.</p>`,
     titel: "Die orangefarbene Rolltreppe",
 
     weg: `
@@ -1002,6 +1003,7 @@ const stationen = {
 
   /* STATION 3 */
   raeder: {
+    wegKurz: `<p>Dem Weg weiter am Museum vorbei folgen. Auf der rechten Seite befindet sich nun ein großer Parkplatz, auf der linken Seite die Halle 12.</p><p>Hinter Halle 12 links abbiegen. Dort stehen die beiden historischen „Räder“.</p>`,
     titel: "Am Rad drehen",
     wegLang: `<p>Von The Mine geht es quer über den Werner-Müller-Platz.</p><p>Mit Blick auf die Rolltreppe rechts in Richtung <button type="button" class="fotolink" data-foto="infostand.jpg" data-beschriftung="Infostand">Infostand</button> und Halle 12 gehen. Anschließend links am Eingang der <button type="button" class="fotolink" data-foto="halle.jpg" data-beschriftung="Halle">Halle</button> vorbei und dem Gebäude folgen. Dort stehen zwei große historische „Räder“.</p>`,
 
@@ -1066,26 +1068,7 @@ const stationen = {
   reddot: {
     titel: "Red Dot Design Museum",
 
-    weg: `
-      <p>
-        Von den Seilscheiben aus weiter
-        am Gebäude entlanggehen.
-        Am Ende des Gebäudes rechts abbiegen
-        und dem Weg zwischen Halle 12
-        auf der rechten Seite und dem Parkplatz
-        auf der linken Seite folgen.
-      </p>
-      <p>
-        Schräg links ist bereits das
-        <button
-          type="button"
-          class="fotolink"
-          data-foto="reddot.jpg"
-          data-beschriftung="Red Dot Design Museum"
-        >Red Dot Design Museum</button>
-        zu sehen.
-      </p>
-    `,
+    weg: `<p>Von den kopflosen Engeln geht es zurück zur Abzweigung zwischen den beiden Gebäudekomplexen. Hier rechts abbiegen.</p><p>Auf der rechten Seite befindet sich das Red Dot Design Museum.</p>`,
 
     foto: "reddot.jpg",
     fotoAlt: "Red Dot Design Museum",
@@ -1269,6 +1252,7 @@ const stationen = {
 
   /* GEMEINSAMER ABSCHLUSS: CASINO */
   casino: {
+    wegKurz: `<p>Mit dem Doppelbock im Rücken in Richtung Haupttor gehen. Auf dem Weg links abbiegen und an der Halle entlanggehen.</p><p>Die nächste Abzweigung nach links zunächst ignorieren und noch ein Stück geradeaus gehen, bis der Eingang des Casinos zu sehen ist.</p>`,
     titel: "Wenn Engel speisen",
     weg: `
       <p>Vom Red Dot Design Museum aus dem Weg weiter folgen und am Ende links abbiegen. Ein kurzer Abstecher führt zum Casino Zollverein.</p>
@@ -1313,6 +1297,7 @@ const stationen = {
 
   /* GEMEINSAMER ABSCHLUSS: DOPPELBOCK */
   doppelbock: {
+    wegKurz: `<p>Mit The Mine im Rücken und der Rolltreppe im Blick geht es rechts am Platz entlang. Dann den Weg rechts zum Ehrenhof nehmen und bis zum Tor gehen.</p><p>Dort umdrehen: Jetzt zeigt sich das Wahrzeichen von Zollverein, das imposante <strong>Doppelbock-Fördergerüst</strong>.</p>`,
     titel: "Das Doppelbock-Fördergerüst",
     wegMittel: `<p>Vom Casino geht es weiter zum Wahrzeichen von Essen – einfach dem Weg weiter folgen.</p><p>Von hier aus ist es schon zu sehen: der Doppelbock mit der Aufschrift „Zollverein“.</p>`,
 
@@ -1365,12 +1350,12 @@ const stationen = {
 
 const routen = {
   kurz: [
-    "rolltreppe",
-    "glasmodell",
-    "raeder",
-    "reddot",
+    "doppelbock",
     "casino",
-    "doppelbock"
+    "reddot",
+    "raeder",
+    "rolltreppe",
+    "glasmodell"
   ],
 
   mittel: [
@@ -1467,6 +1452,7 @@ function speichern() {
       SPEICHERSCHLUESSEL,
       JSON.stringify({
         route: aktuelleRoute,
+        kurzVersion: 2,
         station: aktuelleStation,
         seite: aktuelleSeite,
         quizAntworten: quizAntworten,
@@ -1492,6 +1478,7 @@ function fortschrittLaden() {
       return false;
     }
 
+    if (daten.route === "kurz" && daten.kurzVersion !== 2) return false;
     aktuelleRoute = daten.route;
     brueckenWeg = ["oben", "unten"].includes(daten.brueckenWeg) ? daten.brueckenWeg : null;
 
@@ -1539,11 +1526,7 @@ function fortschrittLaden() {
     }
 
     if (daten.seite === "upload") {
-      el("abschlussweg").innerHTML = aktuelleRoute === "lang"
-        ? "Links am Doppelbock-Fördergerüst vorbei geht es zurück zum großen Platz. Auf der linken Seite befindet sich wieder <strong>The Mine</strong>."
-        : "Links am Doppelbock-Fördergerüst vorbei geht es zurück zum großen Platz. Auf der linken Seite befindet sich wieder <strong>The Mine</strong>.";
-      aktuelleSeite = "upload";
-      seiteAnzeigen("uploadseite");
+      uploadAnzeigen();
       return true;
     }
 
@@ -1693,6 +1676,7 @@ function stationAnzeigen() {
       : station.weg;
 
   el("wegbeschreibung").innerHTML =
+    aktuelleRoute === "kurz" && station.wegKurz ? station.wegKurz :
     aktuelleRoute === "lang" && station.wegLang ? station.wegLang : weg;
 
   const foto = el("stationsfoto");
@@ -1713,7 +1697,9 @@ function stationAnzeigen() {
       station.faktTitel;
 
     el("faktentext").innerHTML =
-      station.fakt;
+      aktuelleRoute === "kurz" && id === "doppelbock"
+        ? station.fakt.replace("Es sind die gleichen wie die, die bereits zu Beginn der Route aus der Nähe zu sehen waren.", "Wie gewaltig solche Seilscheiben tatsächlich sind, lässt sich im weiteren Verlauf der Route noch aus nächster Nähe bestaunen.")
+        : station.fakt;
 
     faktenkasten.classList.remove("versteckt");
   } else {
@@ -1826,7 +1812,7 @@ function quizAnzeigen(quiz, id) {
     button.className = "quiz-option";
     button.textContent = antwort;
 
-    if (gespeichert !== null && !(id === "humanitas" && gespeichert !== quiz.richtig)) {
+    if (gespeichert !== null && !(["humanitas", "reddot"].includes(id) && gespeichert !== quiz.richtig)) {
       button.disabled = true;
 
       if (gespeichert === index) {
@@ -1849,7 +1835,9 @@ function quizAnzeigen(quiz, id) {
       (richtig ? "" : " falsch");
 
     rueckmeldung.innerHTML =
-      id === "humanitas" && !richtig
+      id === "reddot"
+        ? (richtig ? "🎯 Volltreffer! Rund 2.000 Designobjekte sind hier ausgestellt. Offenbar stimmt das Augenmaß!" : gespeichert === 0 ? "😄 Da wurde wohl etwas zu großzügig aussortiert! Versuch's noch mal." : "😅 Das wäre selbst für Designfans eine ziemlich große Sammlung! Neuer Versuch!")
+        : id === "humanitas" && !richtig
         ? "Das war nicht korrekt. Bitte erneut versuchen."
         : "<strong>" +
           (richtig ? "Richtig!" : "Nicht ganz.") +
@@ -1867,7 +1855,7 @@ function quizAntwortSpeichern(id, index) {
 
   if (
     Object.prototype.hasOwnProperty.call(quizAntworten, schluessel) &&
-    !(id === "humanitas" && quizAntworten[schluessel] !== quiz.richtig)
+    !(["humanitas", "reddot"].includes(id) && quizAntworten[schluessel] !== quiz.richtig)
   ) {
     return;
   }
@@ -1969,9 +1957,10 @@ function vorherigeStation() {
 }
 
 function uploadAnzeigen() {
-  el("abschlussweg").innerHTML = aktuelleRoute === "lang"
-    ? "Links am Doppelbock-Fördergerüst vorbei geht es zurück zum großen Platz. Auf der linken Seite befindet sich wieder <strong>The Mine</strong>."
+  el("abschlussweg").innerHTML = aktuelleRoute === "kurz"
+    ? "Mit der Rolltreppe geht es wieder hinunter. Auf der gegenüberliegenden Seite befindet sich <strong>The Mine</strong>, wo ab 18 Uhr der Glühweinempfang startet."
     : "Links am Doppelbock-Fördergerüst vorbei geht es zurück zum großen Platz. Auf der linken Seite befindet sich wieder <strong>The Mine</strong>.";
+  document.querySelector("#uploadseite > .zurueckbutton").textContent = "← Zurück zu Station " + aktuelleStationsListe().length;
   aktuelleSeite = "upload";
   speichern();
   seiteAnzeigen("uploadseite");
@@ -1989,7 +1978,7 @@ function rolltreppenBonusAktualisieren() {
   const vor1750 = jetzt.getHours() < 17 ||
     (jetzt.getHours() === 17 && jetzt.getMinutes() < 50);
   el("rolltreppenBonus").classList.toggle("versteckt", aktuelleRoute !== "lang" || !vor1750);
-  el("rolltreppenBonusWeg").classList.add("versteckt");
+  if (aktuelleRoute !== "lang" || !vor1750) el("rolltreppenBonusWeg").classList.add("versteckt");
 }
 
 function rolltreppenWegUmschalten() {
@@ -2000,6 +1989,7 @@ function abschlussAnzeigen() {
   aktuelleSeite = "abschluss";
   speichern();
   seiteAnzeigen("abschlussseite");
+  el("rolltreppenBonusWeg").classList.add("versteckt");
   rolltreppenBonusAktualisieren();
 }
 
@@ -2356,6 +2346,12 @@ window.addEventListener(
 
 document.addEventListener("DOMContentLoaded", function() {
   hintergrundEinrichten();
+  window.setInterval(function() {
+    if (aktuelleSeite === "abschluss") rolltreppenBonusAktualisieren();
+  }, 1000);
+  document.addEventListener("visibilitychange", function() {
+    if (aktuelleSeite === "abschluss") rolltreppenBonusAktualisieren();
+  });
 
   if (!fortschrittLaden()) {
     seiteAnzeigen("startseite");
